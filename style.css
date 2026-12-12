@@ -428,3 +428,12 @@ ol.steps li::before {
   background: color-mix(in srgb, var(--accent) 14%, transparent);
   color: var(--accent-ink); font-size: 1rem; margin-bottom: 0.85rem; }
 ol.steps li span { color: var(--fg); font-size: 0.96rem; line-height: 1.55; }
+
+/* Connect your AI (draft page) */
+.connect-ai pre { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 0.9rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+.connect-ai code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.connect-ai :not(pre) > code { background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0 0.3em; font-size: 0.88em; }
+.connect-ai ul.asks { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.connect-ai ul.asks li { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 0.6rem 0.9rem; margin: 0; font-style: italic; }
+.connect-ai .apps summary { font-size: 1rem; }
+.connect-ai .disclaimer { margin-top: 2.5rem; font-size: 0.8rem; }

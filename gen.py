@@ -35,6 +35,14 @@ LOCALES = {
     "zh_TW": ("zh-tw", "zh-TW", False, "\U0001F1F9\U0001F1FC"),  # 🇹🇼
 }
 PAGES = ["index.html", "privacy.html", "paid-model.html"]
+# Draft pages: built only with TME_SITE_DRAFTS=1, English only, noindex, and
+# left out of the nav and sitemap. Promote to PAGES (and translate) at launch.
+DRAFT_PAGES = ["connect-ai.html"]
+BUILD_DRAFTS = os.environ.get("TME_SITE_DRAFTS") == "1"
+# TODO before launch: how the connector is distributed. Placeholders until
+# decided (npm package name, and where the Claude Desktop .mcpb is hosted).
+BRIDGE_PKG = "teams-message-extractor-mcp"
+BRIDGE_MCPB_URL = "#download-coming-soon"
 
 def load(code):
     with io.open(os.path.join(SITE, "i18n", code + ".json"), encoding="utf-8") as f:
@@ -53,6 +61,8 @@ def meta_desc_for(t, page):
         return strip_tags(t.get('idx_intro', ''))[:300]
     if page == 'privacy.html':
         return strip_tags(t.get('pp_summary', ''))[:300]
+    if page == 'connect-ai.html':
+        return strip_tags(t.get('ai_card', ''))[:300]
     return strip_tags(t.get('fq_card', ''))[:300]
 
 def head(t, title, code, page, css_prefix):
@@ -77,7 +87,7 @@ def head(t, title, code, page, css_prefix):
 <meta property="og:image" content="https://adamtomsltd.github.io/teams-message-extractor-site/assets/hero.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#45477e">
-{faq_jsonld(t) if page == "index.html" else ""}
+{faq_jsonld(t) if page == "index.html" else ""}{'<meta name="robots" content="noindex">' if page in DRAFT_PAGES else ""}
 <link rel="stylesheet" href="{css_prefix}style.css">
 <link rel="icon" href="{css_prefix}assets/icon.svg" type="image/svg+xml">
 <link rel="icon" href="{css_prefix}assets/icon128.png" type="image/png">
@@ -380,11 +390,50 @@ def render_faq(t, code):
   <p>{t['fq_q5_p']}</p>
 </main>"""
 
-RENDER = {"index.html": render_index, "privacy.html": render_privacy, "paid-model.html": render_faq}
+def render_connect_ai(t, code):
+    npx = ["npx", "-y", BRIDGE_PKG]
+    cmd = " ".join(npx)
+    j = lambda o: esc(json.dumps(o, indent=2))
+    stdio = {"command": npx[0], "args": npx[1:]}
+    apps = [
+        ("Claude Desktop", f'<p>{t["ai_claude_desktop_p"]}</p><p><a class="cta" href="{BRIDGE_MCPB_URL}">{t["ai_claude_desktop_dl"]}</a></p>'),
+        ("Claude Code", f'<p>{t["ai_claude_code_p"]}</p><pre><code>claude mcp add --scope user teams -- {esc(cmd)}</code></pre>'),
+        ("VS Code (GitHub Copilot)", f'<p>{t["ai_vscode_p"]}</p><pre><code>{j({"servers": {"teams": {"type": "stdio", **stdio}}})}</code></pre>'),
+        ("Cursor", f'<p>{t["ai_cursor_p"]}</p><pre><code>{j({"mcpServers": {"teams": stdio}})}</code></pre>'),
+        ("Gemini CLI", f'<p>{t["ai_gemini_p"]}</p><pre><code>{j({"mcpServers": {"teams": stdio}})}</code></pre>'),
+        (t["ai_other_h"], f'<p>{t["ai_other_p"]}</p><pre><code>{esc(cmd)}</code></pre>'),
+    ]
+    app_html = "".join(f'<details class="app"{" open" if i == 0 else ""}><summary>{name}</summary>{body}</details>' for i, (name, body) in enumerate(apps))
+    li = lambda prefix, n: "".join(f"<li>{t[f'{prefix}{i}']}</li>" for i in range(1, n + 1))
+    trouble = "".join(f'<details><summary>{t[f"ai_trouble_q{i}"]}</summary><p>{t[f"ai_trouble_a{i}"]}</p></details>' for i in range(1, 4))
+    return f"""<main class="connect-ai">
+  <h1>{t['ai_title']}</h1>
+  <p class="meta">{t['ai_meta']}</p>
+  <div class="card">{t['ai_card']}</div>
+  <h2>{t['ai_what_h']}</h2>
+  <ul class="asks">{li('ai_what_l', 4)}</ul>
+  <h2>{t['ai_how_h']}</h2>
+  <p>{t['ai_how_p']}</p>
+  <h2>{t['ai_steps_h']}</h2>
+  <ol class="steps"><li>{t['ai_step1']}</li><li>{t['ai_step2']}</li><li>{t['ai_step3']}</li></ol>
+  <h2 id="apps">{t['ai_apps_h']}</h2>
+  <p>{t['ai_apps_p']}</p>
+  <div class="faq apps">{app_html}</div>
+  <p class="meta">{t['ai_node_note']}</p>
+  <p class="meta">{t['ai_apps_not']}</p>
+  <h2>{t['ai_privacy_h']}</h2>
+  <ul>{li('ai_privacy_l', 4)}</ul>
+  <h2>{t['ai_trouble_h']}</h2>
+  <div class="faq">{trouble}</div>
+  <p class="meta disclaimer">{t['ai_disclaimer']}</p>
+</main>"""
+
+RENDER = {"connect-ai.html": render_connect_ai, "index.html": render_index, "privacy.html": render_privacy, "paid-model.html": render_faq}
 TITLE = {
     "index.html": lambda t: t["idx_title"],
     "privacy.html": lambda t: f'{t["pp_title"]} - Teams Message Extractor',
     "paid-model.html": lambda t: f'{t["fq_title"]} - Teams Message Extractor',
+    "connect-ai.html": lambda t: f'{t["ai_title"]} - Teams Message Extractor',
 }
 
 load_cache = {}
@@ -413,7 +462,7 @@ for c, (d, lang, rtl, flag) in LOCALES.items():
     os.makedirs(outdir, exist_ok=True)
     css_prefix = "../" if d else ""
     here_prefix = ""  # nav links are relative within the locale dir
-    for page in PAGES:
+    for page in PAGES + (DRAFT_PAGES if BUILD_DRAFTS and c == "en" else []):
         html = (
             head(t, TITLE[page](t), c, page, css_prefix)
             + nav(t, c, page, here_prefix, css_prefix)
