@@ -428,3 +428,119 @@ ol.steps li::before {
   background: color-mix(in srgb, var(--accent) 14%, transparent);
   color: var(--accent-ink); font-size: 1rem; margin-bottom: 0.85rem; }
 ol.steps li span { color: var(--fg); font-size: 0.96rem; line-height: 1.55; }
+
+/* ── v7 (Dec 2026): product-first hero, screenshot gallery, closing CTA ───
+   The hero and closing bands use the brand indigo (same family as the store
+   tiles and the logo). Measured contrast of white text on the gradient:
+   #2b2b7a = 11.9:1, #3d3f9e = 8.6:1, #4648ab = 7.4:1 (AAA for body text). */
+:root { --hero-a: #2b2b7a; --hero-b: #3d3f9e; --hero-c: #4648ab; --hero-ink: #ffffff; --hero-soft: #e6e7ff; }
+.band .wrap, header.site nav, footer { max-width: 1080px; }
+
+.hero7, .band.closing {
+  background:
+    radial-gradient(900px 420px at 85% 0%, rgba(255,255,255,0.10), transparent 70%),
+    linear-gradient(135deg, var(--hero-a) 0%, var(--hero-b) 55%, var(--hero-c) 100%);
+  color: var(--hero-ink);
+}
+.hero7 .wrap.herogrid {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 3rem; align-items: center; text-align: start; padding: 4.4rem 1.5rem 4.6rem;
+}
+.hero7 h1 { color: var(--hero-ink); margin: 0 0 1.2rem; max-width: 16ch; font-size: 3rem; line-height: 1.1; letter-spacing: -0.8px; }
+.hero7 .herosub { color: var(--hero-soft); margin: 0; max-width: 46ch; font-size: 1.14rem; }
+.hero7 .ctarow, .hero7 .stats { justify-content: flex-start; }
+.hero7 .cta, .band.closing .cta {
+  background: #ffffff; color: #2b2b7a !important;
+  box-shadow: 0 10px 28px rgba(10, 10, 60, 0.35);
+}
+.hero7 .cta:hover, .band.closing .cta:hover { opacity: 1; transform: translateY(-1px); }
+.hero7 .ctausers { color: var(--hero-ink); }
+.hero7 .chip { background: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.28); color: var(--hero-ink); }
+
+.heroart { position: relative; height: 400px; }
+.heroart .pop { position: absolute; width: 310px; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 30px 70px rgba(8, 8, 50, 0.55), 0 0 0 1px rgba(255,255,255,0.10); }
+.heroart .pop img { display: block; width: 100%; height: auto; }
+.heroart .pop-front { inset-inline-start: 0; top: 0; z-index: 2; }
+.heroart .pop-back { inset-inline-end: 0; top: 78px; z-index: 1; }
+
+/* Trust card + intro sit side by side on wide screens */
+.trust { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 2.4rem; align-items: start; }
+.trust .card { margin: 0; border-inline-start: 4px solid var(--accent-ink); }
+.trust .prose { margin: 0; max-width: none; }
+.trust .prose p:first-child { margin-top: 0; }
+
+/* Screenshot gallery: three real popup captures in equal frames */
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+.shotcard { margin: 0; height: 430px; overflow: hidden; border-radius: 16px;
+  border: 1px solid var(--border); background: var(--bg);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 14px 34px rgba(0,0,0,0.10); position: relative; }
+.shotcard img { display: block; width: 100%; height: auto; }
+.shotcard::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 56px;
+  background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none; }
+
+/* Step numbers were white on a pale tint (invisible): use the ink colour */
+ol.steps li::before { color: var(--accent-ink) !important; }
+
+/* Closing call to action */
+.band.closing .wrap { text-align: center; padding: 4rem 1.5rem; }
+.band.closing h2 { color: var(--hero-ink); font-size: 2rem; margin: 0 auto 1.6rem; max-width: 24ch; line-height: 1.2; }
+.band.closing h2::after { display: none; }
+.band.closing .ctarow { justify-content: center; margin: 0; }
+.band.closing .closing-support { color: var(--hero-soft); margin: 1.6rem 0 0; font-size: 0.95rem; }
+.band.closing .closing-support a { color: var(--hero-ink); }
+.hero7 a:focus-visible, .band.closing a:focus-visible { outline-color: #ffffff; }
+
+/* Disclaimer: present, but small print */
+.band.fineprint .wrap { padding: 2rem 1.5rem 1rem; }
+.band.fineprint h2 { font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--muted); }
+.band.fineprint h2::after { display: none; }
+.band.fineprint p { font-size: 0.82rem; color: var(--muted); line-height: 1.55; margin: 0; }
+
+@media (max-width: 900px) {
+  .hero7 .wrap.herogrid { grid-template-columns: 1fr; gap: 2.6rem; padding: 3rem 1.25rem 3.2rem; }
+  .hero7 h1 { font-size: 2.3rem; max-width: 20ch; }
+  .heroart { height: 360px; max-width: 440px; }
+  .heroart .pop { width: 270px; }
+  .trust { grid-template-columns: 1fr; gap: 1.4rem; }
+  .shots { grid-template-columns: 1fr; max-width: 420px; }
+  .shotcard { height: auto; }
+  .shotcard::after { display: none; }
+}
+@media (max-width: 480px) {
+  .hero7 h1 { font-size: 1.95rem; }
+  .heroart { height: 300px; }
+  .heroart .pop { width: 220px; }
+  .heroart .pop-back { top: 60px; }
+  .band.closing h2 { font-size: 1.5rem; }
+}
+
+/* v7 fixes: equal gallery frames, timeline rows without tile backgrounds, larger hero art */
+.shotcard { height: auto; aspect-ratio: 408 / 404; }
+.band ul.timeline li, .band:not(.alt) ul.timeline li { background: transparent; }
+.heroart { height: 440px; }
+.heroart .pop { width: 340px; }
+.heroart .pop-back { top: 96px; }
+@media (max-width: 1040px) and (min-width: 901px) { .heroart .pop { width: 290px; } .heroart { height: 380px; } }
+@media (max-width: 900px) {
+  .shotcard { aspect-ratio: auto; }
+  .heroart { height: 360px; } .heroart .pop { width: 270px; } .heroart .pop-back { top: 78px; }
+}
+@media (max-width: 480px) { .heroart { height: 300px; } .heroart .pop { width: 220px; } .heroart .pop-back { top: 60px; } }
+
+/* Skip link: was parked at left:-9999px, which in right-to-left pages (ar, ur)
+   made the document ~11,000px wide and scrollable sideways. Hide it by moving
+   it above the viewport instead; it slides in on keyboard focus as before. */
+.skiplink { left: auto; inset-inline-start: 0; top: 0; transform: translateY(-130%); }
+.skiplink:focus { left: auto; transform: none; }
+
+/* Gallery frames hold light popup captures in both themes: fixed light fade */
+.shotcard { background: #f4f4fb; }
+.shotcard::after { background: linear-gradient(to bottom, rgba(244,244,251,0), #f4f4fb); }
+/* On phones the gallery is one swipeable row instead of three tall images */
+@media (max-width: 900px) {
+  .shots { display: flex; max-width: none; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1rem;
+    padding-bottom: 0.6rem; margin-inline: -1.1rem; padding-inline: 1.1rem; }
+  .shotcard { flex: 0 0 78%; max-width: 340px; scroll-snap-align: center; aspect-ratio: 408 / 404; }
+  .shotcard::after { display: block; }
+}
