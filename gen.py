@@ -317,26 +317,36 @@ def render_index(t, code):
       </div>
     </div></section>"""
 
+    def frow(title, body_html, img_html, flip=False):
+        return (f'<div class="frow{" flip" if flip else ""}"><div class="ftext"><h3>{title}</h3>{body_html}</div>'
+                f'<div class="fart">{img_html}</div></div>')
+    def frame(name, w, h, cls=""):
+        return f'<figure class="pframe {cls}">{shot(name, w, h)}</figure>'
+
     sections = [
         ("", f"""<div class="trust"><div class="card">{t['idx_card']}</div>
           <div class="prose">{intro_html}</div></div>"""),
-        ("gallery", f"""<h2>{t['idx_shots_h']}</h2>
-          <div class="shots">
-            <figure class="shotcard">{shot("shot-daterange", 408, 521)}</figure>
-            <figure class="shotcard">{shot("shot-results-ja", 408, 416)}</figure>
-            <figure class="shotcard">{shot("shot-settings", 408, 640)}</figure>
+        ("how", f"""<div class="howgrid">
+            <div class="howsteps"><h2>{how[0]}</h2>{how[1]}</div>
+            <div class="howart" aria-hidden="true"><div class="blob"></div>{frame("shot-results-light", 408, 404)}</div>
           </div>"""),
-        ("", f'<h2>{how[0]}</h2>{how[1]}'),
-        ("", f'<h2>{captured[0]}</h2>{captured[1]}'),
+        ("features7", f"""<h2>{t['idx_shots_h']}</h2>
+          {frow(t['fmt_h'], f'<div class="fmtwrap"><table class="fmt">{fmt_rows}</table></div>', frame("shot-results-dark", 408, 404))}
+          {frow(t['row_range_h'], f'<p>{t["row_range_p"]}</p>', frame("shot-daterange", 408, 521, "crop"), flip=True)}
+          {frow(t['row_settings_h'], f'<p>{t["row_settings_p"]}</p>', frame("shot-settings", 408, 640, "crop"))}
+          {frow(t['row_lang_h'], f'<p>{t["row_lang_p"]}</p>', frame("shot-results-ja", 408, 416), flip=True)}"""),
+        ("captured7", f"""<div class="capgrid">
+            <div class="captext"><h2>{captured[0]}</h2>{captured[1]}
+              <h3 class="smplh">{t['smpl_h']}</h3>
+              <p class="smplnote">{t['smpl_note']}</p>
+              <p class="samplerow">
+                <a class="samplelink" href="{A}sample.csv" download>{glyph("table", 18)}CSV</a>
+                <a class="samplelink" href="{A}sample.html" download>{glyph("code", 18)}HTML</a>
+                <a class="samplelink" href="{A}sample.md" download>{glyph("mdmark", 18)}Markdown</a>
+              </p></div>
+            <figure class="browserframe"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>{shot("export-preview", 760, 560)}</figure>
+          </div>"""),
         ("", f'<h2>{features[0]}</h2>{features[1]}'),
-        ("", f'<h2>{t["fmt_h"]}</h2><div class="fmtwrap"><table class="fmt">{fmt_rows}</table></div>'),
-        ("", f"""<h2>{t['smpl_h']}</h2>
-          <p class="prose">{t['smpl_note']}</p>
-          <p class="samplerow">
-            <a class="samplelink" href="{A}sample.csv" download>{glyph("table", 18)}CSV</a>
-            <a class="samplelink" href="{A}sample.html" download>{glyph("code", 18)}HTML</a>
-            <a class="samplelink" href="{A}sample.md" download>{glyph("mdmark", 18)}Markdown</a>
-          </p>"""),
         ("", f'<h2>{perfect_for[0]}</h2>{perfect_for[1]}'),
         ("", f'<h2>{whats_new[0]}</h2>{whats_new[1]}'),
         ("", f'<h2>{t["faq_h"]}</h2><div class="faq">{faq_items}</div>'),

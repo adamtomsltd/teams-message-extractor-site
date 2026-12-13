@@ -544,3 +544,79 @@ ol.steps li::before { color: var(--accent-ink) !important; }
   .shotcard { flex: 0 0 78%; max-width: 340px; scroll-snap-align: center; aspect-ratio: 408 / 404; }
   .shotcard::after { display: block; }
 }
+
+/* ── v8: below the fold. Connected steps beside a product shot, captioned
+      feature rows, and the capture list beside a real export preview. ───── */
+.pframe { margin: 0; border-radius: 16px; overflow: hidden; background: #f4f4fb;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 22px 50px color-mix(in srgb, var(--accent) 22%, rgba(0,0,0,0.16)); }
+.pframe img { display: block; width: 100%; height: auto; }
+.pframe.crop { max-height: 430px; position: relative; }
+.pframe.crop::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 64px;
+  background: linear-gradient(to bottom, rgba(244,244,251,0), #f4f4fb); }
+
+/* How it works */
+.howgrid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 3.5rem; align-items: center; }
+.howsteps ol.steps { display: block; position: relative; margin: 0; }
+.howsteps ol.steps li { display: grid; grid-template-columns: 44px 1fr; gap: 1.1rem; align-items: center;
+  background: transparent; border: none; box-shadow: none; padding: 0 0 1.7rem; margin: 0; border-radius: 0; position: relative; }
+.howsteps ol.steps li:hover { transform: none; box-shadow: none; }
+.howsteps ol.steps li:last-child { padding-bottom: 0; }
+.howsteps ol.steps li::before { width: 44px; height: 44px; line-height: 44px; border-radius: 50%; margin: 0;
+  background: var(--accent-ink); color: var(--on-accent) !important; font-size: 1.05rem; position: relative; z-index: 1; }
+.howsteps ol.steps li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 21px; top: 44px; bottom: 0;
+  width: 2px; background: color-mix(in srgb, var(--accent-ink) 30%, var(--border)); }
+.howsteps ol.steps li span { font-size: 1.08rem; line-height: 1.5; font-weight: 600; }
+.howart { position: relative; display: flex; justify-content: center; }
+.howart .pframe { width: min(360px, 100%); position: relative; z-index: 1; }
+.howart .blob { position: absolute; inset: -8% 2% -8% 2%; border-radius: 28px; transform: rotate(-4deg);
+  background: linear-gradient(135deg, var(--hero-b), var(--hero-c)); opacity: 0.92; }
+
+/* Feature rows */
+.features7 h2 { margin-bottom: 2.4rem; }
+.frow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; }
+.frow + .frow { margin-top: 4rem; }
+.frow.flip .ftext { order: 2; }
+.frow .ftext h3 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 0.9rem; color: var(--fg); letter-spacing: -0.2px; }
+.frow .ftext p { font-size: 1.08rem; color: var(--muted); margin: 0; max-width: 44ch; }
+.frow .fart { display: flex; justify-content: center; }
+.frow .fart .pframe { width: min(350px, 100%); }
+.frow table.fmt td { padding: 0.75rem 0.9rem; font-size: 0.95rem; }
+
+/* What gets captured + export preview */
+.capgrid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 3.2rem; align-items: center; }
+.captext ul.cardgrid { display: block; margin: 0; }
+.captext ul.cardgrid li { display: flex; align-items: center; gap: 0.8rem; background: transparent !important;
+  border: none; box-shadow: none; padding: 0.45rem 0; margin: 0; border-radius: 0; }
+.captext ul.cardgrid li:hover { transform: none; box-shadow: none; background: transparent; }
+.captext ul.cardgrid .cardico { width: 34px; height: 34px; border-radius: 9px; margin: 0; flex: 0 0 auto;
+  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-ink); }
+.captext ul.cardgrid p.solo { font-weight: 600; font-size: 1rem; color: var(--fg); }
+.captext .smplh { margin: 1.8rem 0 0.4rem; font-size: 1.05rem; color: var(--fg); }
+.captext .smplnote { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.captext .samplerow { margin-top: 1rem; }
+.browserframe { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 22px 50px color-mix(in srgb, var(--accent) 18%, rgba(0,0,0,0.16)); }
+.browserframe .bar { display: flex; gap: 7px; padding: 11px 14px; background: color-mix(in srgb, var(--card) 80%, var(--border)); border-bottom: 1px solid var(--border); }
+.browserframe .bar i { width: 11px; height: 11px; border-radius: 50%; background: color-mix(in srgb, var(--muted) 35%, transparent); }
+.browserframe img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 900px) {
+  .howgrid, .frow, .capgrid { grid-template-columns: 1fr; gap: 2.2rem; }
+  .frow.flip .ftext { order: 0; }
+  .frow + .frow { margin-top: 3rem; }
+  .frow .fart, .howart { justify-content: flex-start; }
+  .howart .blob { inset: -5% auto -5% -3%; width: min(380px, 104%); }
+  .frow .ftext h3 { font-size: 1.3rem; }
+}
+
+/* v8 fixes */
+.howsteps ol.steps li, .band.alt .howsteps ol.steps li { background: transparent; }
+.frow .fart .pframe { max-height: 400px; position: relative; }
+.frow .fart .pframe::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 48px;
+  background: linear-gradient(to bottom, rgba(244,244,251,0), #f4f4fb); pointer-events: none; }
+.frow + .frow { margin-top: 3.2rem; }
+.frow .fart .pframe { max-height: none; }
+.frow .fart .pframe::after { display: none; }
+.frow .fart .pframe.crop { max-height: 400px; }
+.frow .fart .pframe.crop::after { display: block; }
