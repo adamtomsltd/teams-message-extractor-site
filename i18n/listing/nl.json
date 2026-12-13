@@ -10,16 +10,17 @@
   },
   {
    "type": "h2",
-   "text": "Nieuw in 2.9.4"
+   "text": "Nieuw in 2.10"
   },
   {
    "type": "ul",
    "items": [
-    "Afbeeldingen worden nu op volledige resolutie geëxporteerd. Teams toont in de chat alleen een verkleinde kopie van een geplakte afbeelding; de export haalt nu het origineel op, zowel in het HTML-transcript als in de ZIP.",
-    "Berichten blijven in de juiste volgorde. Berichten die af en toe in de verkeerde volgorde in de export terechtkwamen, zijn verholpen.",
-    "Grote chats met veel afbeeldingen mislukken niet meer op het allerlaatste moment van de extractie.",
-    "De knop ‘Extractie starten’ werkt weer nadat je de pop-up tijdens een extractie opnieuw hebt geopend.",
-    "Ook recent: extractie van kanaalberichten (posts), Markdown-export, Excel-vriendelijke CSV en betrouwbaar vastleggen van geplakte schermafbeeldingen op teams.cloud.microsoft."
+    "Een nieuw uiterlijk: vernieuwde pop-up, licht en donker thema en een nieuw pictogram.",
+    "Geciteerde antwoorden worden weer vastgelegd in de huidige Teams, met de geciteerde auteur, tijd en tekst in elke export.",
+    "Een voltooide extractie gaat niet meer verloren als de pop-up sluit. Open hem opnieuw en de resultaten staan er nog, inclusief afbeeldingen.",
+    "De extractie begint altijd bij het nieuwste bericht, dus datumbereiken werken ook als de chat omhoog was gescrold. \"Max. berichten\" is nu een exacte limiet.",
+    "GIF's worden geanimeerd opgeslagen en het HTML-transcript toont chats zoals Teams, met je eigen berichten rechts.",
+    "Ook nieuw: kies een datumbereik om te exporteren, kopieer een gesprek als context voor een AI-assistent, volg de voortgang op het werkbalkpictogram en maak met één klik een diagnoserapport als er iets misgaat."
    ]
   },
   {

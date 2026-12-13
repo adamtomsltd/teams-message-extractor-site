@@ -10,16 +10,17 @@
   },
   {
    "type": "h2",
-   "text": "What's new in 2.9.4"
+   "text": "What's new in 2.10"
   },
   {
    "type": "ul",
    "items": [
-    "Images now export at full resolution. Teams only shows a downscaled copy of a pasted image in the chat; the export now fetches the original, in the HTML transcript and in the ZIP.",
-    "Messages stay in the right order. Occasional out-of-sequence messages in the export are fixed.",
-    "Large, image-heavy chats no longer fail at the very end of the extraction.",
-    "The Start button works again after reopening the popup during an extraction.",
-    "Also recent: channel (Posts) extraction, Markdown export, Excel-friendly CSV, and reliable capture of pasted screenshots on teams.cloud.microsoft."
+    "A new look: redesigned popup, light and dark themes, and a new icon.",
+    "Quoted replies are captured again on current Teams, with the quoted author, time and text in every export.",
+    "A finished extraction is no longer lost if the popup closes. Reopen it and the results are still there, images included.",
+    "Extraction always starts from the newest message, so date ranges work even when the chat was scrolled up. \"Max messages\" is now an exact limit.",
+    "GIFs are saved animated, and the HTML transcript lays chats out like Teams, with your own messages on the right.",
+    "Also new: choose a date range to export, copy a conversation as context for an AI assistant, see progress on the toolbar icon, and send a one-click diagnostic report if something goes wrong."
    ]
   },
   {

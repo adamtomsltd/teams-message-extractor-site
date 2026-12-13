@@ -10,16 +10,17 @@
   },
   {
    "type": "h2",
-   "text": "Nyt i 2.9.4"
+   "text": "Nyt i 2.10"
   },
   {
    "type": "ul",
    "items": [
-    "Billeder eksporteres nu i fuld opløsning. Teams viser kun en nedskaleret kopi af et indsat billede i chatten; eksporten henter nu originalen, både i HTML-udskriften og i ZIP-arkivet.",
-    "Beskederne står i den rigtige rækkefølge. Enkelte beskeder kunne tidligere optræde i forkert rækkefølge i eksporten; det er rettet.",
-    "Store chats med mange billeder fejler ikke længere helt til sidst i udtrækket.",
-    "Knappen ”Start udtræk” virker igen, når du genåbner pop op-vinduet under et udtræk.",
-    "Også nyt på det seneste: udtræk af kanalindlæg, Markdown-eksport, Excel-venlig CSV og pålidelig indfangning af indsatte skærmbilleder på teams.cloud.microsoft."
+    "Et nyt udseende: nydesignet popup, lyst og mørkt tema og et nyt ikon.",
+    "Citerede svar registreres igen i den nuværende Teams, med den citerede forfatter, tidspunkt og tekst i hver eksport.",
+    "En færdig udtrækning går ikke længere tabt, hvis popup-vinduet lukker. Åbn det igen, og resultaterne er der stadig, inklusive billeder.",
+    "Udtrækningen starter altid fra den nyeste besked, så datointervaller virker, selv når chatten var rullet op. \"Maks. beskeder\" er nu en præcis grænse.",
+    "GIF'er gemmes animerede, og HTML-udskriften viser chats som Teams, med dine egne beskeder til højre.",
+    "Også nyt: vælg et datointerval til eksport, kopiér en samtale som kontekst til en AI-assistent, følg status på ikonet i værktøjslinjen, og lav en diagnoserapport med ét klik, hvis noget går galt."
    ]
   },
   {

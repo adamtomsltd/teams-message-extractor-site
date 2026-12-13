@@ -10,16 +10,17 @@
   },
   {
    "type": "h2",
-   "text": "Novinky ve verzi 2.9.4"
+   "text": "Novinky ve verzi 2.10"
   },
   {
    "type": "ul",
    "items": [
-    "Obrázky se nyní exportují v plném rozlišení. Teams v chatu zobrazuje jen zmenšenou kopii vloženého obrázku; export si teď stáhne originál, a to jak do HTML přepisu, tak do ZIP archivu.",
-    "Zprávy zůstávají ve správném pořadí. Opraveny občasné případy, kdy se zprávy v exportu objevily mimo pořadí.",
-    "Velké chaty s mnoha obrázky už neselhávají na úplném konci extrakce.",
-    "Tlačítko „Spustit extrakci“ znovu funguje po opětovném otevření vyskakovacího okna během extrakce.",
-    "Z nedávných novinek: extrakce příspěvků z kanálů, export do Markdownu, CSV vhodné pro Excel a spolehlivé zachycení vložených snímků obrazovky na teams.cloud.microsoft."
+    "Nový vzhled: přepracované okno, světlý a tmavý motiv a nová ikona.",
+    "Odpovědi s citací se v aktuálním Teams znovu zachytávají, s autorem, časem a textem citace v každém exportu.",
+    "Dokončená extrakce se už neztratí, když se okno zavře. Otevřete ho znovu a výsledky tam stále jsou, včetně obrázků.",
+    "Extrakce vždy začíná od nejnovější zprávy, takže rozsahy dat fungují, i když byl chat posunutý nahoru. „Max. počet zpráv“ je nyní přesný limit.",
+    "GIFy se ukládají animované a přepis HTML zobrazuje chaty jako Teams, s vašimi zprávami vpravo.",
+    "Také nové: výběr rozsahu dat pro export, zkopírování konverzace jako kontextu pro AI asistenta, průběh na ikoně v panelu nástrojů a diagnostická zpráva jedním kliknutím, když se něco pokazí."
    ]
   },
   {
