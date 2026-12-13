@@ -35,8 +35,8 @@ LOCALES = {
     "zh_TW": ("zh-tw", "zh-TW", False, "\U0001F1F9\U0001F1FC"),  # 🇹🇼
 }
 PAGES = ["index.html", "privacy.html", "paid-model.html"]
-# Draft pages: built only with TME_SITE_DRAFTS=1, English only, noindex, and
-# left out of the nav and sitemap. Promote to PAGES (and translate) at launch.
+# Draft pages: built only with TME_SITE_DRAFTS=1 (for every locale), noindex,
+# and left out of the nav and sitemap. Promote to PAGES at launch.
 DRAFT_PAGES = ["connect-ai.html"]
 BUILD_DRAFTS = os.environ.get("TME_SITE_DRAFTS") == "1"
 # TODO before launch: how the connector is distributed. Placeholders until
@@ -462,7 +462,7 @@ for c, (d, lang, rtl, flag) in LOCALES.items():
     os.makedirs(outdir, exist_ok=True)
     css_prefix = "../" if d else ""
     here_prefix = ""  # nav links are relative within the locale dir
-    for page in PAGES + (DRAFT_PAGES if BUILD_DRAFTS and c == "en" else []):
+    for page in PAGES + (DRAFT_PAGES if BUILD_DRAFTS else []):
         html = (
             head(t, TITLE[page](t), c, page, css_prefix)
             + nav(t, c, page, here_prefix, css_prefix)
