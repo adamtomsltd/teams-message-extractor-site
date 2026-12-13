@@ -39,10 +39,10 @@ PAGES = ["index.html", "privacy.html", "paid-model.html"]
 # and left out of the nav and sitemap. Promote to PAGES at launch.
 DRAFT_PAGES = ["connect-ai.html"]
 BUILD_DRAFTS = os.environ.get("TME_SITE_DRAFTS") == "1"
-# TODO before launch: how the connector is distributed. Placeholders until
-# decided (npm package name, and where the Claude Desktop .mcpb is hosted).
+# The connector: npm package, and the Claude Desktop bundle attached to this
+# repo's latest "bridge-v*" release (upload it as teams-message-extractor.mcpb).
 BRIDGE_PKG = "teams-message-extractor-mcp"
-BRIDGE_MCPB_URL = "#download-coming-soon"
+BRIDGE_MCPB_URL = "https://github.com/adamtomsltd/teams-message-extractor-site/releases/latest/download/teams-message-extractor.mcpb"
 
 def load(code):
     with io.open(os.path.join(SITE, "i18n", code + ".json"), encoding="utf-8") as f:
