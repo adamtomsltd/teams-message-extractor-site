@@ -437,3 +437,4 @@ ol.steps li span { color: var(--fg); font-size: 0.96rem; line-height: 1.55; }
 .connect-ai ul.asks li { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 0.6rem 0.9rem; margin: 0; font-style: italic; }
 .connect-ai .apps summary { font-size: 1rem; }
 .connect-ai .disclaimer { margin-top: 2.5rem; font-size: 0.8rem; }
+.connect-ai a.cta.small { display: inline-block; padding: 0.45rem 0.9rem; font-size: 0.9rem; }

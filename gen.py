@@ -391,16 +391,24 @@ def render_faq(t, code):
 </main>"""
 
 def render_connect_ai(t, code):
-    npx = ["npx", "-y", BRIDGE_PKG]
+    # @latest: npx otherwise keeps running whatever version it cached first.
+    npx = ["npx", "-y", BRIDGE_PKG + "@latest"]
     cmd = " ".join(npx)
     j = lambda o: esc(json.dumps(o, indent=2))
     stdio = {"command": npx[0], "args": npx[1:]}
+    # One-click install links (formats from each app's docs, checked 2026-12-13).
+    import base64, urllib.parse
+    b64 = urllib.parse.quote(base64.b64encode(json.dumps(stdio, separators=(",", ":")).encode()).decode(), safe="")
+    vsc = urllib.parse.quote(json.dumps({"name": "teams", "type": "stdio", **stdio}, separators=(",", ":")), safe="")
+    add = lambda href, label: f'<p><a class="cta small" href="{esc(href)}">+ {label}</a></p>'
     apps = [
         ("Claude Desktop", f'<p>{t["ai_claude_desktop_p"]}</p><p><a class="cta" href="{BRIDGE_MCPB_URL}">{t["ai_claude_desktop_dl"]}</a></p>'),
-        ("Claude Code", f'<p>{t["ai_claude_code_p"]}</p><pre><code>claude mcp add --scope user teams -- {esc(cmd)}</code></pre>'),
-        ("VS Code (GitHub Copilot)", f'<p>{t["ai_vscode_p"]}</p><pre><code>{j({"servers": {"teams": {"type": "stdio", **stdio}}})}</code></pre>'),
-        ("Cursor", f'<p>{t["ai_cursor_p"]}</p><pre><code>{j({"mcpServers": {"teams": stdio}})}</code></pre>'),
+        ("Claude Code", f'<p>{t["ai_claude_code_p"]}</p><pre><code>claude mcp add --transport stdio --scope user teams -- {esc(cmd)}</code></pre>'),
+        ("VS Code (GitHub Copilot)", add(f"vscode:mcp/install?{vsc}", "VS Code") + f'<p>{t["ai_vscode_p"]}</p><pre><code>{j({"servers": {"teams": {"type": "stdio", **stdio}}})}</code></pre>'),
+        ("Cursor", add(f"cursor://anysphere.cursor-deeplink/mcp/install?name=teams&config={b64}", "Cursor") + f'<p>{t["ai_cursor_p"]}</p><pre><code>{j({"mcpServers": {"teams": stdio}})}</code></pre>'),
         ("Gemini CLI", f'<p>{t["ai_gemini_p"]}</p><pre><code>{j({"mcpServers": {"teams": stdio}})}</code></pre>'),
+        ("Codex CLI", f'<pre><code>codex mcp add teams -- {esc(cmd)}</code></pre>'),
+        ("LM Studio", add(f"lmstudio://add_mcp?name=teams&config={b64}", "LM Studio")),
         (t["ai_other_h"], f'<p>{t["ai_other_p"]}</p><pre><code>{esc(cmd)}</code></pre>'),
     ]
     app_html = "".join(f'<details class="app"{" open" if i == 0 else ""}><summary>{name}</summary>{body}</details>' for i, (name, body) in enumerate(apps))
