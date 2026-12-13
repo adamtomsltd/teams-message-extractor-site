@@ -10,16 +10,17 @@
   },
   {
    "type": "h2",
-   "text": "Neu in 2.9.4"
+   "text": "Neu in 2.10"
   },
   {
    "type": "ul",
    "items": [
-    "Bilder werden jetzt in voller Auflösung exportiert. Teams zeigt im Chat nur eine verkleinerte Kopie eines eingefügten Bildes; der Export holt jetzt das Original, sowohl im HTML-Transkript als auch im ZIP.",
-    "Nachrichten bleiben in der richtigen Reihenfolge. Vereinzelt falsch sortierte Nachrichten im Export sind behoben.",
-    "Große Chats mit vielen Bildern scheitern nicht mehr ganz am Ende der Extraktion.",
-    "Der Start-Button funktioniert wieder, wenn das Popup während einer Extraktion geschlossen und erneut geöffnet wurde.",
-    "Ebenfalls neu: Extraktion von Kanal-Beiträgen (Posts), Markdown-Export, Excel-freundliches CSV und zuverlässige Erfassung eingefügter Screenshots auf teams.cloud.microsoft."
+    "Neues Design: überarbeitetes Popup, helles und dunkles Design und ein neues Symbol.",
+    "Zitierte Antworten werden im aktuellen Teams wieder erfasst, mit Autor, Zeit und Text des Zitats in jedem Export.",
+    "Eine abgeschlossene Extraktion geht nicht mehr verloren, wenn sich das Popup schließt. Nach dem erneuten Öffnen sind die Ergebnisse noch da, einschließlich der Bilder.",
+    "Die Extraktion beginnt immer bei der neuesten Nachricht, sodass Datumsbereiche auch funktionieren, wenn im Chat nach oben gescrollt wurde. „Max. Nachrichten“ ist jetzt eine exakte Grenze.",
+    "GIFs werden animiert gespeichert, und das HTML-Transkript stellt Chats wie in Teams dar, mit Ihren eigenen Nachrichten rechts.",
+    "Ebenfalls neu: Datumsbereich für den Export wählen, eine Unterhaltung als Kontext für einen KI-Assistenten kopieren, Fortschritt am Symbol in der Symbolleiste sehen und bei Problemen mit einem Klick einen Diagnosebericht erstellen."
    ]
   },
   {

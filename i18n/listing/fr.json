@@ -10,16 +10,17 @@
   },
   {
    "type": "h2",
-   "text": "Nouveautés de la version 2.9.4"
+   "text": "Nouveautés de la version 2.10"
   },
   {
    "type": "ul",
    "items": [
-    "Les images sont désormais exportées en pleine résolution. Teams n'affiche dans la conversation qu'une copie réduite de l'image collée ; l'export récupère maintenant l'original, dans la transcription HTML comme dans le ZIP.",
-    "Les messages restent dans le bon ordre. Les messages parfois désordonnés dans l'export sont corrigés.",
-    "Les longues conversations riches en images n'échouent plus à la toute fin de l'extraction.",
-    "Le bouton Démarrer fonctionne de nouveau après avoir rouvert le popup pendant une extraction.",
-    "Également récent : extraction des publications de canaux, export Markdown, CSV compatible Excel et capture fiable des captures d'écran collées sur teams.cloud.microsoft."
+    "Une nouvelle apparence : popup repensé, thèmes clair et sombre, et une nouvelle icône.",
+    "Les réponses avec citation sont de nouveau capturées dans la version actuelle de Teams, avec l'auteur, l'heure et le texte cités dans chaque export.",
+    "Une extraction terminée n'est plus perdue si le popup se ferme. Rouvrez-le et les résultats sont toujours là, images comprises.",
+    "L'extraction commence toujours par le message le plus récent : les plages de dates fonctionnent même si la conversation avait été remontée. « Nombre maximal de messages » est désormais une limite exacte.",
+    "Les GIF sont enregistrés animés, et la transcription HTML présente les conversations comme Teams, avec vos propres messages à droite.",
+    "Également nouveau : choisissez une plage de dates à exporter, copiez une conversation comme contexte pour un assistant IA, suivez la progression sur l'icône de la barre d'outils et créez un rapport de diagnostic en un clic en cas de problème."
    ]
   },
   {

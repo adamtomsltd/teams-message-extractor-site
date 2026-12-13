@@ -10,16 +10,17 @@
   },
   {
    "type": "h2",
-   "text": "Novità nella versione 2.9.4"
+   "text": "Novità nella versione 2.10"
   },
   {
    "type": "ul",
    "items": [
-    "Le immagini ora vengono esportate a piena risoluzione. Teams mostra in chat solo una copia ridotta dell'immagine incollata; l'esportazione ora recupera l'originale, sia nella trascrizione HTML che nello ZIP.",
-    "I messaggi restano nell'ordine corretto. Risolti i casi occasionali di messaggi fuori sequenza nell'esportazione.",
-    "Le chat lunghe e ricche di immagini non falliscono più proprio alla fine dell'estrazione.",
-    "Il pulsante Avvia funziona di nuovo dopo aver riaperto il popup durante un'estrazione.",
-    "Novità recenti: estrazione dei post dei canali, esportazione in Markdown, CSV compatibile con Excel e acquisizione affidabile degli screenshot incollati su teams.cloud.microsoft."
+    "Un nuovo aspetto: popup ridisegnato, temi chiaro e scuro e una nuova icona.",
+    "Le risposte con citazione vengono di nuovo acquisite nella versione attuale di Teams, con autore, ora e testo citati in ogni esportazione.",
+    "Un'estrazione completata non va più persa se il popup si chiude. Riaprendolo, i risultati sono ancora lì, immagini comprese.",
+    "L'estrazione parte sempre dal messaggio più recente, quindi gli intervalli di date funzionano anche se la chat era scorsa verso l'alto. \"Numero massimo di messaggi\" è ora un limite esatto.",
+    "Le GIF vengono salvate animate e la trascrizione HTML dispone le chat come Teams, con i tuoi messaggi a destra.",
+    "Altre novità: scegli un intervallo di date da esportare, copia una conversazione come contesto per un assistente IA, segui l'avanzamento sull'icona nella barra degli strumenti e crea un rapporto diagnostico con un clic se qualcosa non va."
    ]
   },
   {
